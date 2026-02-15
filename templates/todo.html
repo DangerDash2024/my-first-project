@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>My Dashboard</title>
+</head>
+<body id="mainBody" class="dark-mode">
+    <div class="container">
+        <div style="display:flex; justify-content: space-between; align-items: center;">
+            <button onclick="toggleTheme()" style="width: 40px; padding: 5px;">🌓</button>
+            <span>Hi, <b>{{ username }}</b></span>
+            <a href="/logout" style="color: var(--accent); text-decoration: none; font-size: 12px;">Logout</a>
+        </div>
+
+        <h3>Add Task</h3>
+        <form method="POST">
+            <input type="text" name="task" placeholder="Task description..." required>
+            <input type="datetime-local" name="deadline" required>
+            <button type="submit">Add to List</button>
+        </form>
+
+        <div style="margin-top: 20px;">
+            {% for t in tasks %}
+            <div class="task-item">
+                <div>
+                    <div>{{ t.content }}</div>
+                    <div class="deadline">📅 {{ t.deadline }}</div>
+                </div>
+                <a href="/delete/{{ t.id }}" style="color: #ff5252; text-decoration: none; font-weight: bold;">✖</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            document.getElementById("mainBody").classList.toggle("dark-mode");
+        }
+    </script>
+</body>
+</html>

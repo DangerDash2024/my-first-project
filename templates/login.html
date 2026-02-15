@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Login</title>
+</head>
+<body class="dark-mode">
+    <div class="container">
+        <h2>Welcome Back</h2>
+        <form method="POST">
+            <input type="text" name="username" placeholder="Username" required>
+            <div style="position: relative;">
+                <input type="password" name="password" id="pw" placeholder="Password" required>
+                <span id="toggleIcon" onclick="togglePassword()" style="position:absolute; right:15px; top:22px; cursor:pointer;">👁️</span>
+            </div>
+            <button type="submit">Login</button>
+        </form>
+        <p style="text-align: center; font-size: 14px;">New? <a href="/register" style="color:var(--accent)">Create Account</a></p>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const pw = document.getElementById("pw");
+            const icon = document.getElementById("toggleIcon");
+            if (pw.type === "password") {
+                pw.type = "text";
+                icon.textContent = "🙈";
+            } else {
+                pw.type = "password";
+                icon.textContent = "👁️";
+            }
+        }
+    </script>
+</body>
+</html>
